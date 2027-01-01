@@ -89,6 +89,20 @@ step("the applicant applies, the founder is told", async () => {
   at.application = path(founder);
 });
 
+step("the account menu and the notifications can be read on the stage of the home page", async () => {
+  for (const page of [founder, applicant]) {
+    await page.open("/");
+    for (const name of ["Hesap menüsü", /^Bildirimler/]) {
+      await page.getByRole("button", { name }).click();
+      const faint = await page.locator("header [aria-expanded=true] + div").evaluate((panel) => {
+        const ground = getComputedStyle(panel).backgroundColor;
+        return [panel, ...panel.querySelectorAll("*")].filter((e) => getComputedStyle(e).color === ground).map((e) => e.outerHTML.slice(0, 120));
+      });
+      assert.deepEqual(faint, []);
+    }
+  }
+});
+
 step("messages arrive live and leave a half-written one alone", async () => {
   await Promise.all([applicant.open(at.application), founder.open(at.application)]);
   await applicant.main.locator("textarea").last().fill("yarım kalan mesaj");

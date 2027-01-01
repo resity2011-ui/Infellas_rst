@@ -47,7 +47,7 @@ export function Opening({ onEnd, ref }: { onEnd: () => void; ref: React.Ref<HTML
   return (
     <>
       {first("tall", "body", TALL)}{first("tall", "head", TALL)}{first("wide", "body", `not all and ${TALL}`)}{first("wide", "head", `not all and ${TALL}`)}
-      <div ref={ref} className="opening" aria-hidden="true">
+      <div ref={ref} className="opening hero-art" aria-hidden="true">
         <div className="opening-ground" onAnimationEnd={onEnd} />
         <div className="opening-logo"><Logo view="wide" /><Logo view="tall" /></div>
       </div>

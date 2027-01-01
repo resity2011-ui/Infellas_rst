@@ -4,6 +4,7 @@ import {
   PMREMGenerator, Quaternion, Ray, Raycaster, Scene, SphereGeometry, TubeGeometry, Vector2, Vector3, WebGLRenderer,
 } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { TALL } from "@/lib/art";
 
 /** A quarter or half circle in the ground plane. */
 class Arc extends Curve<Vector3> {
@@ -155,7 +156,7 @@ export function mountStage(canvas: HTMLCanvasElement, { calm = false, onReady, o
     renderer.setPixelRatio(Math.min(devicePixelRatio, sharp, Math.sqrt(pixels / (w * h))));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const tall = w / h < 1.05; // The same line as TALL in src/lib/art.ts, and the places as in opening.css.
+    const tall = matchMedia(TALL).matches; // The places are the same as in opening.css.
     camera.fov = tall ? 40 : 33.4;
     const halfW = Math.tan((camera.fov * Math.PI) / 360) * 11.1 * camera.aspect;
     logo.position.set(tall ? 0 : Math.min(halfW * 0.5, 5), tall ? -2 : 0.12, 0.72);

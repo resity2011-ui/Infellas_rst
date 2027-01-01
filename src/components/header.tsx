@@ -28,7 +28,8 @@ function useMenu() {
   return [ref, open, setOpen] as const;
 }
 
-const panel = "absolute right-0 top-full z-40 mt-2 rounded-2xl border border-line bg-white shadow-[0_12px_32px_-12px_rgb(10_17_64/0.35)]";
+// The panels are white also where the header lies on the dark stage and writes in white.
+const panel = "absolute right-0 top-full z-40 mt-2 rounded-2xl border border-line bg-white text-ink [&_:focus-visible]:outline-accent shadow-[0_12px_32px_-12px_rgb(10_17_64/0.35)]";
 const item = "block w-full px-4 py-2.5 text-left text-[0.94rem] hover:bg-wash";
 
 export function Header({ viewer, notes, unread, avatar }: {

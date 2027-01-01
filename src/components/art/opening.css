@@ -8,7 +8,7 @@
 .opening, .opening-press { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .opening { display: block; position: absolute; inset: 0; z-index: -10; overflow: hidden; container-type: size; pointer-events: none; animation: opening-gone 1ms 2.45s both; }
+  .opening { display: block; z-index: -10; container-type: size; pointer-events: none; animation: opening-gone 1ms 2.45s both; }
   /* A press anywhere ends the opening, also where a button is about to appear. */
   .opening-press { display: block; position: absolute; inset: 0; z-index: 20; cursor: pointer; animation: opening-gone 1ms 2.1s both; }
   @keyframes opening-gone { to { visibility: hidden; } }
@@ -20,17 +20,18 @@
   .opening-logo, .opening-ground {
     --w: max(100cqw, 192cqh);
     --pipe: calc(0.035864 * var(--w)); --x: calc(50cqw + 0.266165 * var(--w)); --y: calc(50cqh - 0.029348 * var(--w));
-    --width: 7.6606; --height: 9.0911; --left: 3.9434; --top: 4.2863;
+    --width: 7.6606; --height: 9.0911; --left: 3.9434; --top: 4.2863; --middle: 50cqh;
   }
   /* On the live stage it is placed by `frame` in scene.ts. */
-  .opening[data-live] :is(.opening-logo, .opening-ground) { --pipe: min(3.8118cqh + 1.6379cqw, 6.8859cqh); --x: 76.6165cqw; --y: 44.3653cqh; }
+  @media not all and (max-aspect-ratio: 21/20) {
+    .opening[data-live] :is(.opening-logo, .opening-ground) { --pipe: min(3.8118cqh + 1.6379cqw, 6.8859cqh); --x: 76.6165cqw; --y: 44.3653cqh; }
+  }
+  /* On a tall screen both are the same. The picture stands at the bottom and can be less high than the screen. */
   @media (max-aspect-ratio: 21/20) {
     .opening-logo, .opening-ground {
-      --w: max(100cqw, 61.538cqh);
-      --pipe: calc(0.0753715 * var(--w)); --x: 50cqw; --y: calc(50cqh + 0.38038 * var(--w));
-      --width: 7.4713; --height: 9.5859; --left: 3.8144; --top: 4.5243;
+      --pipe: 4.63825cqh; --x: 50cqw; --y: 73.408cqh;
+      --width: 7.4713; --height: 9.5859; --left: 3.8144; --top: 4.5243; --middle: calc(100cqh - 50dvh);
     }
-    .opening[data-live] :is(.opening-logo, .opening-ground) { --pipe: 4.63825cqh; --x: 50cqw; --y: 73.408cqh; }
   }
 
   /* The bare ground opens from the logo outwards. */
@@ -48,7 +49,7 @@
   /* Until it moves, the logo stands in the middle of the screen, a little larger. */
   @keyframes opening-move {
     0%, 68.5% {
-      transform: translate(calc(50cqw - var(--x) + (var(--left) - var(--width) / 2) * var(--pipe)), calc(50cqh - var(--y) + (var(--top) - var(--height) / 2) * var(--pipe))) scale(1.12);
+      transform: translate(calc(50cqw - var(--x) + (var(--left) - var(--width) / 2) * var(--pipe)), calc(var(--middle) - var(--y) + (var(--top) - var(--height) / 2) * var(--pipe))) scale(1.12);
       animation-timing-function: cubic-bezier(0.6, 0, 0.15, 1);
     }
     100% { transform: none; }

@@ -49,6 +49,9 @@
   }
 }
 
+/* The line where the hero moves its logo below the words: TALL in src/lib/art.ts. */
+@custom-variant tall (@media (max-aspect-ratio: 21/20));
+
 @layer base {
   html { scroll-padding-top: 5.5rem; }
   body { @apply bg-white text-ink antialiased; font-size: 0.9688rem; line-height: 1.55; }
@@ -113,6 +116,14 @@
   .wall-object { filter: drop-shadow(0 2px 1px rgb(5 8 40 / 0.18)); transition: transform 0.7s var(--ease-turn); }
   .group:hover .wall, .group:focus-within .wall { background-size: 250%; }
   .group:hover .wall-object, .group:focus-within .wall-object { transform: translateY(-3%) rotate(-7deg) scale(1.07); }
+
+  /*
+   * The picture behind the hero: the stage, the still of it and the opening. On a tall screen the words come first and
+   * the logo gets the room that is left. It stands in the lower 47.6% of its picture, so that part of the picture is
+   * made as high as the room, and never larger than the screen allows. Above it the ground is plain.
+   */
+  .hero { @apply flex tall:grid tall:grid-rows-[auto_minmax(11rem,1fr)]; }
+  .hero-art { @apply absolute inset-0 tall:top-auto tall:row-start-2 tall:h-[min(210%,100dvh)]; }
 
   .post { @apply max-w-[72ch] break-words; line-height: 1.65; }
   .post > * + * { margin-top: 0.8em; }

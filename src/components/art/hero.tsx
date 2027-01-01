@@ -121,10 +121,10 @@ export function HeroStage({ opening = false, children }: { opening?: boolean; ch
   useEffect(() => { if (!playing) stage.current?.wake(); }, [playing, live]);
   return (
     <>
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-deep">
+      <div aria-hidden="true" className="hero-art -z-10 overflow-hidden bg-deep">
         <picture>
-          <source media={TALL} type="image/avif" srcSet={`${ART}/hero-tall-800.avif 800w, ${ART}/hero-tall-1600.avif 1600w`} sizes="max(100vw, 62vh)" />
-          <source media={TALL} type="image/webp" srcSet={`${ART}/hero-tall.webp`} />
+          <source media={TALL} type="image/avif" srcSet={[1365, 2100, 2730].map((w) => `${ART}/stage-tall-${w}.avif ${w}w`).join(", ")} sizes="105vh" />
+          <source media={TALL} type="image/webp" srcSet={`${ART}/stage-tall.webp`} />
           <source type="image/avif" srcSet={[1920, 2880, 3840].map((w) => `${ART}/hero-${w}.avif ${w}w`).join(", ")} sizes="max(100vw, 192vh)" />
           <img src={`${ART}/hero.webp`} alt="" fetchPriority="high" className={`absolute inset-0 size-full object-cover ${live ? "" : "stage-poster"}`} />
         </picture>

@@ -40,16 +40,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<Que
     <>
       {one(q, "hesap") === "silindi" && <p role="status" className="fixed inset-x-4 top-20 z-40 mx-auto w-fit rounded-xl bg-ok-wash px-5 py-3 font-medium text-ok shadow-lg">{t("Hesabın silindi.", "Your account was deleted.")}</p>}
       {/* Only the words can be selected: a drag on the stage plays with the logo. */}
-      <section className="hero on-dark relative isolate select-none -mt-[calc(4.25rem+1px)] flex min-h-dvh overflow-hidden bg-deep text-white">
+      <section className="hero on-dark relative isolate select-none -mt-[calc(4.25rem+1px)] min-h-dvh overflow-hidden bg-deep text-white">
         <HeroStage opening={opening}>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#1628a4_12%,#1628a4d9_36%,#1628a400_50%)] [@media(min-aspect-ratio:21/20)]:bg-[linear-gradient(90deg,#1628a4f2_4%,#1628a4c4_36%,#1628a400_62%)]" />
+          <div aria-hidden="true" className="hero-art pointer-events-none -z-10 bg-[linear-gradient(90deg,#1628a4f2_4%,#1628a4c4_36%,#1628a400_62%)] tall:bg-[linear-gradient(180deg,#1628a4_12%,#1628a4d9_36%,#1628a400_50%)]" />
         </HeroStage>
-        <div className="wrap flex flex-col justify-start pt-28 pb-24 lg:justify-center lg:pt-24">
+        <div className="wrap flex flex-col justify-start pt-24 pb-24 sm:pt-28 lg:justify-center lg:pt-24 tall:pb-6">
           <h1 className="rise select-text text-[clamp(3.9rem,10.6vw,9.6rem)] leading-[0.88] tracking-[-0.04em]">{t("Ya", "What if")}<br /><span className="whitespace-nowrap">{t("tutarsa", "it works")}<span className="hero-question ml-[0.085em] inline-block origin-bottom text-safran">?</span></span></h1>
-          <p className="rise mt-6 max-w-[34ch] select-text text-[clamp(1.08rem,1.5vw,1.35rem)] leading-snug font-medium text-white [animation-delay:0.12s]">
+          <p className="rise mt-6 max-w-[34ch] select-text text-[clamp(1rem,4.4vw,1.08rem)] leading-snug sm:text-[clamp(1.08rem,1.5vw,1.35rem)] font-medium text-white [animation-delay:0.12s]">
             {t("Öğrenci girişimcilerle tanış, fikrine uygun desteği bul ve ilk prototipini ekibinle geliştir.", "Meet student founders, find funding for your idea and build your first prototype together.")}
           </p>
-          <div className="rise mt-8 flex flex-wrap gap-3 [animation-delay:0.22s]">
+          <div className="rise mt-7 flex flex-wrap gap-3 max-sm:gap-2 max-sm:[&>.btn]:px-[clamp(0.8rem,10vw-1.4rem,1.75rem)] max-sm:[&>.btn]:text-[0.94rem] sm:mt-8 [animation-delay:0.22s]">
             <Link className="btn btn-lg btn-light" href="/firsatlar/">{t("Fırsatlara bak", "See opportunities")}</Link>
             <Link className="btn btn-lg btn-ghost" href="/startuplar/yeni/">{t("Startup'ını ekle", "Add your startup")}</Link>
           </div>

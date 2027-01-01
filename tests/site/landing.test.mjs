@@ -6,6 +6,22 @@ import { BASE as baseURL, launch } from "./setup.mjs";
 const browser = await launch();
 after(() => browser.close());
 
+// The logo fills the room under the words. In its picture it starts at 52.4% of the height, see .hero-art in globals.css.
+for (const locale of ["tr-TR", "en-US"]) test(`the logo stands clear of the words on a tall screen, ${locale}`, async () => {
+  const page = await browser.newPage({ baseURL, locale, reducedMotion: "reduce" });
+  for (const [width, height] of [[320, 568], [360, 640], [375, 553], [375, 667], [390, 664], [390, 844], [430, 932], [768, 1024], [1024, 1366]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const { words, logo, bottom, end } = await page.locator(".hero").evaluate((hero) => {
+      const picture = hero.querySelector("canvas").getBoundingClientRect(), buttons = [...hero.querySelectorAll(".btn")].map((b) => b.getBoundingClientRect().bottom);
+      return { words: Math.max(...buttons), logo: picture.top + picture.height * 0.524, bottom: picture.bottom, end: hero.getBoundingClientRect().bottom };
+    });
+    assert.ok(logo >= words + 12, `${width}x${height}: the words end at ${words}, the logo starts at ${logo}`);
+    assert.ok(Math.abs(bottom - end) < 1, `${width}x${height}: the picture reaches the end of the hero`);
+  }
+  await page.close();
+});
+
 for (const locale of ["tr-TR", "en-US"]) test(`start page, ${locale}`, async () => {
   const page = await browser.newPage({ baseURL, locale, reducedMotion:"reduce" });
   const errors = [];

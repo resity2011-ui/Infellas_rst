@@ -30,17 +30,20 @@ export const Icon3D = ({ name, className = "", eager, sizes = "22rem" }: { name:
 /** Quiets the wall so that what stands on it reads first. */
 const Veil = ({ wall }: { wall: WallName }) => <div aria-hidden="true" className="absolute inset-0" style={{ background: `radial-gradient(circle at 60% 45%, ${WALLS[wall]}a6, ${WALLS[wall]}4d)` }} />;
 
+/** Only a press on the card itself, or going back, moves its picture. A menu link that leads to the same card does not. */
+const TRAVEL = { link: "none", default: "cover" };
+
 /** The picture of a card: the member's own image, or a wall crop that belongs to this item alone. With `name` it travels to the detail page. */
 export function Cover({ art, seed, image, name, className = "", iconClass = "right-[4%] bottom-[-6%] h-[108%]", eager, small, children }: {
   art: Art; seed: string; image?: string | null; name?: string; className?: string; iconClass?: string; eager?: boolean; small?: boolean; children?: React.ReactNode;
 }) {
   const picture = (
-    <div className={`wall on-dark ${className}`} style={image ? undefined : wallStyle(art.wall, seed)}>
+    <div data-cover={name} className={`wall on-dark ${className}`} style={image ? undefined : wallStyle(art.wall, seed)}>
       {image ? <img src={imageUrl(image)} alt="" loading={eager ? "eager" : "lazy"} className="absolute inset-0 size-full object-cover" /> : <><Veil wall={art.wall} /><Icon3D name={art.icon} eager={eager} sizes={small ? "5rem" : "23rem"} className={`absolute w-auto max-w-none ${iconClass}`} /></>}
       {children}
     </div>
   );
-  return name ? <ViewTransition name={`cover-${name}`} share="cover" default="none">{picture}</ViewTransition> : picture;
+  return name ? <ViewTransition name={`cover-${name}`} share={TRAVEL} default="none">{picture}</ViewTransition> : picture;
 }
 
 /** The head of a page, standing in front of its wall. */
@@ -66,7 +69,7 @@ export function Band({ art, title, about, action, above, children, name, image, 
       </div>
     </section>
   );
-  return name ? <ViewTransition name={`cover-${name}`} share="cover" default="none">{section}</ViewTransition> : section;
+  return name ? <ViewTransition name={`cover-${name}`} share={TRAVEL} default="none">{section}</ViewTransition> : section;
 }
 
 /** A form or a quiet list on the left, and one tall picture that stays beside it on wide screens. */

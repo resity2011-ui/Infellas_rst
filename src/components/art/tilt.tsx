@@ -18,5 +18,5 @@ export function Tilt({ children, className }: { children: React.ReactNode; class
     area.addEventListener("pointerleave", leave);
     return () => { area.removeEventListener("pointermove", move); area.removeEventListener("pointerleave", leave); };
   }, []);
-  return <div ref={ref} className={className}>{children}</div>;
+  return <div ref={ref} data-tilt className={className}>{children}</div>;
 }

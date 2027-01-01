@@ -140,7 +140,12 @@
   .post th, .post td { @apply border border-line px-3 py-1.5 text-left; }
   .post h1, .post h2, .post h3 { font-stretch: 108%; letter-spacing: -0.01em; @apply text-[1.12rem] leading-snug font-[650]; }
 
-  .skeleton { @apply animate-pulse rounded-xl bg-wash; }
+  /* A page that is being left fades at once. If the next one takes long, a line runs under the header. */
+  .leaving { opacity: 0.12; transition: opacity 0.3s, translate 0.3s var(--ease-turn); }
+  /* The picture of the pressed card lights up again when it starts to travel. */
+  .leaving-card { opacity: 0.45; }
+  .on-its-way { @apply absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent; animation: on-its-way 8s 0.35s cubic-bezier(0.1, 0.7, 0.2, 1) both; }
+  @keyframes on-its-way { from { transform: scaleX(0); } to { transform: scaleX(0.94); } }
 }
 
 /* The deadline dial: the logo's "i" laid on its side. Its dot is dragged along the stroke of days. */
@@ -155,13 +160,13 @@
 ::view-transition-group(.cover) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.22, 0.9, 0.24, 1); }
 
 @media (prefers-reduced-motion: no-preference) {
+  .leaving:not(.leaving-card) { translate: 0 -0.75rem; }
   .stroke { transform-origin: left; animation: draw 0.8s var(--ease-turn) both; }
   @keyframes draw { from { transform: scaleX(0.04); opacity: 0.4; } }
   .rise { animation: rise 0.9s var(--ease-turn) both; }
   @keyframes rise { from { transform: translateY(0.5em); opacity: 0; } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .skeleton { animation: none; }
   .wall, .wall-object { transition: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

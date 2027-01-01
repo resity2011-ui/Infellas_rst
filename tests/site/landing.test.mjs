@@ -64,3 +64,28 @@ for (const locale of ["tr-TR", "en-US"]) test(`start page, ${locale}`, async () 
   assert.deepEqual(errors,[]);
   await page.close();
 });
+
+test("without a graphics card the picture stays, and the page is never held up", async () => {
+  const page = await browser.newPage({ baseURL, locale: "tr-TR" });
+  // The browser answers as on a computer without a card, and the contexts opened all the same are counted.
+  await page.addInitScript(() => {
+    const open = HTMLCanvasElement.prototype.getContext;
+    window.stages = 0;
+    HTMLCanvasElement.prototype.getContext = function (kind, options) {
+      if (options?.failIfMajorPerformanceCaveat) return null;
+      if (/^webgl/.test(kind)) window.stages++;
+      return open.call(this, kind, options);
+    };
+  });
+  await page.goto("/giris/");
+  await page.evaluate(() => { document.cookie = "acilis=1; path=/"; });
+  await page.goto("/");
+  await page.waitForFunction(() => sessionStorage.getItem("still") === "1");
+  const pressed = Date.now();
+  await page.getByRole("button", { name: "Hızlı arama" }).click();
+  await page.getByRole("dialog", { name: "Hızlı arama" }).waitFor();
+  assert.ok(Date.now() - pressed < 1500, "the search opens at once");
+  assert.equal(await page.evaluate(() => window.stages), 0);
+  assert.equal(await page.locator("canvas").first().evaluate((el) => getComputedStyle(el).opacity), "0");
+  await page.close();
+});

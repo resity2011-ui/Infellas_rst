@@ -8,13 +8,13 @@ import { fmtAgo } from "@/lib/format";
 import { noteText, type Note } from "@/lib/notifications";
 import { useT } from "./i18n";
 import { changeLanguage } from "./language-wave";
+import { useLeaving } from "./navigation";
 import { QuickSearch } from "./quick-search";
 import { Mark, Wordmark } from "./logo";
 
-function useMenu() {
+function useMenu(path: string) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const path = usePathname();
   const [at, setAt] = useState(path);
   if (at !== path) { setAt(path); setOpen(false); }
   useEffect(() => {
@@ -37,11 +37,13 @@ export function Header({ viewer, notes, unread, avatar }: {
   notes: Note[]; unread: number; avatar: React.ReactNode;
 }) {
   const { lang, t } = useT();
-  const path = usePathname();
+  const path = usePathname(), leaving = useLeaving();
+  // The menu answers a press at once, before the page is here.
+  const at = leaving?.path ?? path;
   const router = useRouter();
-  const [navRef, navOpen, setNav] = useMenu();
-  const [bellRef, bellOpen, setBell] = useMenu();
-  const [accountRef, accountOpen, setAccount] = useMenu();
+  const [navRef, navOpen, setNav] = useMenu(at);
+  const [bellRef, bellOpen, setBell] = useMenu(at);
+  const [accountRef, accountOpen, setAccount] = useMenu(at);
   const [, start] = useTransition();
   const [top, setTop] = useState(true);
   useEffect(() => {
@@ -51,7 +53,7 @@ export function Header({ viewer, notes, unread, avatar }: {
     return () => removeEventListener("scroll", on);
   }, []);
   // On the home page the header floats over the stage until the page moves.
-  const over = path === "/" && top && !navOpen;
+  const over = path === "/" && at === "/" && top && !navOpen;
   const links = [
     ["/firsatlar/", t("Fırsatlar", "Opportunities")],
     ["/startuplar/", t("Startup'lar", "Startups")],
@@ -69,7 +71,7 @@ export function Header({ viewer, notes, unread, avatar }: {
         </Link>
         <nav aria-label={t("Ana menü", "Main menu")} className="ml-5 hidden h-full gap-0.5 lg:flex">
           {links.map(([href, label]) => (
-            <Link key={href} href={href} aria-current={path.startsWith(href) ? "page" : undefined}
+            <Link key={href} href={href} aria-current={at.startsWith(href) ? "page" : undefined}
               className={`my-auto inline-flex h-10 items-center rounded-full px-4 font-semibold transition-colors ${over ? "text-white hover:bg-white/15" : "text-ink-2 hover:bg-wash hover:text-ink aria-[current=page]:bg-wash aria-[current=page]:text-ink"}`}>{label}</Link>
           ))}
         </nav>
@@ -137,7 +139,7 @@ export function Header({ viewer, notes, unread, avatar }: {
             {navOpen && (
               <nav aria-label={t("Ana menü", "Main menu")} className="absolute inset-x-0 top-full border-b border-line bg-white py-2 shadow-lg">
                 {[...links, ["/etkinlikler/", t("Etkinlikler", "Events")]].map(([href, label]) => (
-                  <Link key={href} href={href} aria-current={path.startsWith(href) ? "page" : undefined} className="block px-4 py-3 text-[1.05rem] font-medium aria-[current=page]:bg-wash sm:px-6">{label}</Link>
+                  <Link key={href} href={href} aria-current={at.startsWith(href) ? "page" : undefined} className="block px-4 py-3 text-[1.05rem] font-medium aria-[current=page]:bg-wash sm:px-6">{label}</Link>
                 ))}
                 {!viewer && <Link href="/kayit/" className="block px-4 py-3 text-[1.05rem] font-medium sm:hidden">{t("Hesap aç", "Sign up")}</Link>}
               </nav>
@@ -145,6 +147,7 @@ export function Header({ viewer, notes, unread, avatar }: {
           </div>
         </div>
       </div>
+      {leaving && <span aria-hidden="true" className="on-its-way" />}
     </header>
   );
 }

@@ -5,7 +5,7 @@ import { Header } from "@/components/header";
 import { LangProvider } from "@/components/i18n";
 import { Live } from "@/components/live";
 import { Wordmark } from "@/components/logo";
-import { Navigation } from "@/components/navigation";
+import { Main, Navigation, SmoothScroll } from "@/components/navigation";
 import { Avatar } from "@/components/ui";
 import { SHARE_IMAGE } from "@/lib/art";
 import { siteUrl } from "@/lib/format";
@@ -42,8 +42,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={lang} className={`${font.variable} ${rare.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        <Navigation />
-        <LangProvider lang={lang}>
+        <SmoothScroll />
+        <Navigation><LangProvider lang={lang}>
           <a href="#icerik" className="sr-only z-50 rounded-full bg-white px-4 py-2 font-semibold text-ink shadow-lg focus:not-sr-only focus:fixed focus:top-3 focus:left-3">{t("İçeriğe geç", "Skip to content")}</a>
           <Header viewer={viewer && { username: viewer.username, full_name: viewer.full_name, isAdmin: viewer.isAdmin }}
             notes={notes} unread={unread} avatar={viewer && <Avatar person={viewer} size={34} />} />
@@ -53,7 +53,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               {t("Hesabın engellendi. Siteyi okuyabilir, kendi içeriğini ve hesabını silebilirsin.", "Your account is blocked. You can read the site and delete your own content and account.")}
             </p>
           )}
-          <main id="icerik" tabIndex={-1} className="flex-1 outline-none">{children}</main>
+          <Main>{children}</Main>
           <footer className="on-dark mt-28 overflow-hidden bg-navy text-white">
             <div className="wrap grid gap-x-16 gap-y-10 pt-16 sm:grid-cols-[1fr_auto_auto]">
               <p className="max-w-[24ch] text-[1.5rem] leading-[1.15] font-[650] [font-stretch:118%]">{t("Fırsat, ekip ve çalışma alanı tek hesapta.", "Opportunities, a team and a workspace in one account.")}</p>
@@ -71,7 +71,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
             <div className="wrap mt-14"><Wordmark className="-mb-[3.4%] block w-full text-white/95" /></div>
           </footer>
-        </LangProvider>
+        </LangProvider></Navigation>
       </body>
     </html>
   );

@@ -11,6 +11,17 @@ const still = {
   set: () => { try { sessionStorage.setItem("still", "1"); } catch { /* Nothing to remember. */ } },
 };
 
+/** Whether a graphics card draws the stage. Without one a single frame can hold the whole page for seconds. */
+function accelerated() {
+  const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+  if (!gl) return false;
+  // Not every browser counts a renderer without a card as slow, but it does give its name.
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+}
+
 // Moments of the opening, as in opening.css: the logo starts to move, it lands, and the longest wait for the stage after that.
 const MOVE = 1300, LAND = 1900, PATIENCE = 900;
 
@@ -67,6 +78,7 @@ export function HeroStage({ opening = false, children }: { opening?: boolean; ch
         setLive(false);
         return;
       }
+      if (!stage.current && !accelerated()) return still.set();
       try {
         const { mountStage } = await import("./scene");
         if (gone || reduced.matches || stage.current || !canvas.current) return;
